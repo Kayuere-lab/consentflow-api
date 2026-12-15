@@ -1,0 +1,54 @@
+{
+  "name": "consentflow-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST para gerenciamento de solicitações de consulta\r condicionadas ao consentimento do titular, com integração\r ao WhatsApp e provedores externos.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kayuere-lab/consentflow-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Kayuere-lab/consentflow-api/issues"
+  },
+  "homepage": "https://github.com/Kayuere-lab/consentflow-api#readme",
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "effect": "3.22.1"
+  }
+}

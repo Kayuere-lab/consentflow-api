@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: consentflow-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-consentflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure a senha no arquivo .env}
+      POSTGRES_DB: ${POSTGRES_DB:-consentflow}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - consentflow_pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-consentflow} -d ${POSTGRES_DB:-consentflow}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  consentflow_pgdata:
