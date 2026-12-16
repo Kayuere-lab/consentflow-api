@@ -30,6 +30,7 @@ enum ConsentChannel {
 
 enum WebhookStatus {
   RECEIVED
+  PROCESSING
   PROCESSED
   FAILED
 }
@@ -54,6 +55,7 @@ model ConsultationRequest {
 
   consultationResult Json?
   resultCode         String?
+  processingAttempts Int @default(0)
   completedAt        DateTime?
 
   createdAt          DateTime           @default(now())
@@ -87,6 +89,7 @@ model ConsentRecord {
   createdAt         DateTime        @default(now())
 
   @@index([requestId, decidedAt])
+  @@unique([requestId])
   @@map("consent_records")
 }
 
